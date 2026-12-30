@@ -172,7 +172,7 @@ function App() {
           <div className="hero-bottom">
             <div>
               <Typing />
-              <p>Md. Sakib Molla Antor, a final-semester CSE student who builds software and explores AI automation.</p>
+              <p>Md. Sakib Molla Antor, a final-semester CSE student who builds software, explores AI automation, and also works on SEO and website QC.</p>
             </div>
             <div className="hero-actions">
               <a href="#projects" className="button button-primary">See my work</a>
@@ -224,6 +224,7 @@ function App() {
                 <div>
                   <h3>Intern, AI Automation & Web Development</h3>
                   <p>Betafore</p>
+                  <p>Also working on SEO and website QC</p>
                   <span>1 December 2026 to 28 February 2027</span>
                 </div>
               </div>

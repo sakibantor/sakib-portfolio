@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const words = ["Web developer", "AI automation intern", "Java programmer"];
+const words = const words = ["Web Developer", "AI Automation Intern", "SEO & Website QC"];
 
 export default function Typing() {
   const [[i, n, back], set] = useState([0, 0, false]);
