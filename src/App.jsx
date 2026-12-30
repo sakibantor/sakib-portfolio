@@ -172,7 +172,7 @@ function App() {
           <div className="hero-bottom">
             <div>
               <Typing />
-              <p>Md. Sakib Molla Antor, a final-semester CSE student who builds software, explores AI automation, and also works on SEO and website QC.</p>
+              <p>Md. Sakib Molla Antor, a final-semester CSE student who builds software, explores AI Automation, and also works on SEO and Website QC.</p>
             </div>
             <div className="hero-actions">
               <a href="#projects" className="button button-primary">See my work</a>
@@ -184,7 +184,7 @@ function App() {
         <div className="marquee" aria-hidden="true">
           <div>
             {[0, 1].map((k) => (
-              <span key={k}>Java ✦ C ✦ React ✦ JavaScript ✦ JavaFX ✦ PostgreSQL ✦ OpenGL ✦ Git ✦ NLP ✦</span>
+              <span key={k}>Java ✦ C ✦ React ✦ JavaScript ✦ JavaFX ✦ PostgreSQL ✦ OpenGL ✦ Git ✦ NLP ✦ HTML ✦ CSS </span>
             ))}
           </div>
         </div>

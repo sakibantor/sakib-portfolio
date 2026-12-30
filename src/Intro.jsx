@@ -16,7 +16,7 @@ export default function Intro() {
         ))}
       </div>
       <div className="intro-line" />
-      <p>Web development & AI automation</p>
+      <p>Web Development & AI Automation</p>
     </div>
   );
 }

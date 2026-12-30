@@ -52,7 +52,7 @@ export function Nav() {
 const nodes = [
   ["Java", 24, 24], ["React", 76, 22], ["Python", 14, 42], ["JavaScript", 85, 40],
   ["C / C++", 22, 60], ["MySQL", 78, 58], ["PostgreSQL", 15, 77], ["Git & GitHub", 85, 76],
-  ["Linux", 28, 91], ["n8n", 72, 91],
+  ["Linux", 28, 91], ["n8n", 72, 91], ["HTML / CSS", 34, 96],
   ["SEO", 34, 8], ["Website QC", 66, 8],
 ];
 
@@ -79,7 +79,7 @@ export function Skills() {
   return (
     <section className="orbit-wrap" id="skills" ref={ref}>
       <div className="orbit-stick">
-        <h2>The toolkit behind the work</h2>
+        <h2>The Toolkit Behind the Work</h2>
         <div className="orbit-area">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             {nodes.map(([n, x, y], i) => (
