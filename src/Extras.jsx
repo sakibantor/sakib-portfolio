@@ -54,7 +54,7 @@ const nodes = [
   ["Java", 18, 22],        ["React", 82, 22],
   ["Python", 24, 36],      ["JavaScript", 76, 36],
   ["C / C++", 18, 50],     ["MySQL", 82, 50],
-  ["HTML / CSS", 24, 64],  ["Vite", 76, 64],
+  ["HTML / CSS", 27, 64],  ["Vite", 76, 64],
   ["PostgreSQL", 18, 78],  ["Git & GitHub", 82, 78],
   ["Linux", 24, 92],       ["n8n", 76, 92],
 ];
