@@ -50,11 +50,13 @@ export function Nav() {
 
 // [name, left %, top %]
 const nodes = [
-  ["Java", 24, 24], ["React", 76, 22], ["Python", 14, 42], ["JavaScript", 85, 40],
-  ["C / C++", 22, 60], ["MySQL", 78, 58], ["PostgreSQL", 15, 77], ["Git & GitHub", 85, 76],
-  ["Linux", 28, 91], ["n8n", 72, 91], 
-  ["SEO", 34, 8], ["Website QC", 66, 8],
-  ["HTML / CSS", 22, 6],
+  ["SEO", 24, 8],          ["Website QC", 76, 8],
+  ["Java", 18, 22],        ["React", 82, 22],
+  ["Python", 24, 36],      ["JavaScript", 76, 36],
+  ["C / C++", 18, 50],     ["MySQL", 82, 50],
+  ["HTML / CSS", 24, 64],  ["Vite", 76, 64],
+  ["PostgreSQL", 18, 78],  ["Git & GitHub", 82, 78],
+  ["Linux", 24, 92],       ["n8n", 76, 92],
 ];
 
 export function Skills() {
