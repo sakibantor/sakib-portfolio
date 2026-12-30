@@ -195,3 +195,9 @@ p{margin:0 0 1em;color:var(--muted)}
 .orbit-stick{padding-bottom:40px;height:100vh;height:100svh}
 .orbit-area{min-height:0}
 .floor{display:none}
+
+/* solid header so text doesn't show through */
+.topbar {
+  background: var(--solid);
+  border-bottom: 1px solid var(--line);
+}
