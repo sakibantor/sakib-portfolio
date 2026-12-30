@@ -1,7 +1,23 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import initFx from "./fx";
+import Typing from "./Typing";
+import { Nav, Skills } from "./Extras";
+import Intro from "./Intro";
+import { FaEnvelope, FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 import "./App.css";
 
+// Facebook / Instagram link "" er vitore bosan. Khali thakle dekhabe na.
+const socials = [
+  { name: "GitHub", Icon: FaGithub, url: "https://github.com/sakibantor" },
+  { name: "LinkedIn", Icon: FaLinkedin, url: "https://www.linkedin.com/in/md-sakib-antor9" },
+  { name: "Facebook", Icon: FaFacebook, url: "https://www.facebook.com/mdsakib.antor" },
+  { name: "Instagram", Icon: FaInstagram, url: "https://www.instagram.com/mdsakibantor/" },
+  { name: "WhatsApp", Icon: FaWhatsapp, url: "https://wa.me/8801921065119" },
+].filter((s) => s.url);
+
+// Notun project: ekta { ... } block copy kore ei list-e paste korun.
+// Chobi dite: public/images/ e rakhun, tarpor image: "/images/nam.png"
 const projects = [
   {
     number: "01",
@@ -116,6 +132,8 @@ function App() {
   const [copied, setCopied] = useState(false);
 
   const email = "sakibantor9@gmail.com";
+  // Put your CV in public/cv.pdf, then set this to "/cv.pdf"
+  const cvUrl = "/cv.pdf";
 
   const copyEmail = async () => {
     try {
@@ -127,154 +145,54 @@ function App() {
     }
   };
 
+  useEffect(() => initFx(), []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="portfolio">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-
-      {/* NAVBAR */}
-      <header className="navbar">
-        <a href="#home" className="logo" onClick={closeMenu}>
-          <span className="logo-mark">S</span>
-          <span>Sakib<span className="purple">.</span></span>
-        </a>
-
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-        >
-          {menuOpen ? "✕" : "☰"}
-        </button>
-
-        <nav
-          id="primary-navigation"
-          className={menuOpen ? "nav-links active" : "nav-links"}
-        >
-          {["Home", "About", "Skills", "Projects", "Research", "Interests", "Contact"].map(
-            (item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                onClick={closeMenu}
-              >
-                {item}
-              </a>
-            )
-          )}
-          <a
-            className="nav-resume"
-            href="https://github.com/sakibantor"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub ↗
-          </a>
-        </nav>
-      </header>
+      <div className="progress" />
+      <div className="aurora" />
+      <Intro />
+      <Nav />
 
       <main>
         {/* HERO */}
-        <section className="hero section" id="home">
-          <div className="hero-content">
-            <div className="availability">
-              <span className="status-dot" />
-              INTERNSHIP JOURNEY · DECEMBER 2026
-            </div>
-
-            <p className="eyebrow">HELLO, I'M</p>
-
-            <h1>
-              Md. Sakib
-              <br />
-              <span className="gradient-text">Molla Antor.</span>
+        <section className="hero2" id="home">
+          <p className="availability"><span className="status-dot" />AI Automation & Web Development Intern at Betafore</p>
+          <div className="stage">
+            <p className="hello">Hello, I'm</p>
+            <h1 className="big" aria-label="Sakib">
+              {[..."SAKIB"].map((ch, i) => (
+                <span key={i} aria-hidden="true" style={{ animationDelay: `${i * -2}s` }}>{ch}</span>
+              ))}
             </h1>
-
-            <h2>
-              CSE Undergraduate <span className="separator">/</span> Software Development Learner
-            </h2>
-
-            <p className="hero-description">
-              I am a Computer Science and Engineering student interested in
-              software development, artificial intelligence, and modern web
-              technologies. I enjoy exploring ideas, building projects with
-              AI assistance, and continuously learning new skills.
-            </p>
-
+            <img className="me" src="/images/me.webp" alt="Md. Sakib Molla Antor" />
+          </div>
+          <div className="hero-bottom">
+            <div>
+              <Typing />
+              <p>Md. Sakib Molla Antor, a final-semester CSE student who builds software and explores AI automation.</p>
+            </div>
             <div className="hero-actions">
-              <a href="#projects" className="button button-primary">
-                Explore My Work <span>↗</span>
-              </a>
-              <a href="#contact" className="button button-secondary">
-                Contact Me
-              </a>
-            </div>
-
-            <div className="social-links">
-              <a href="https://github.com/sakibantor" target="_blank" rel="noreferrer">
-                GitHub ↗
-              </a>
-              <a
-                href="https://www.linkedin.com/in/md-sakib-antor9"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn ↗
-              </a>
-              <a href={`mailto:${email}`}>Email ↗</a>
+              <a href="#projects" className="button button-primary">See my work</a>
+              <a href={cvUrl} className="button button-secondary" download="Antor_CV.pdf">Download CV</a>
             </div>
           </div>
-
-          <div className="hero-visual">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="profile-card">
-              <div className="profile-top">
-                <span>PROFILE / 001</span>
-                <span className="profile-dot">●</span>
-              </div>
-              <div className="profile-avatar">
-  <img src="/images/photo-000.png" alt="Md. Sakib Molla Antor" />
-</div>
-              <h3>Sakib Antor</h3>
-              <p>CSE Undergraduate</p>
-              <div className="profile-divider" />
-              <div className="profile-detail">
-                <span>LOCATION</span>
-                <strong>Dhaka, Bangladesh</strong>
-              </div>
-              <div className="profile-detail">
-                <span>EDUCATION</span>
-                <strong>Southeast University</strong>
-              </div>
-              <div className="profile-detail">
-                <span>FOCUS</span>
-                <strong>Software Development & NLP</strong>
-              </div>
-              <div className="profile-tags">
-                <span>AI</span>
-                <span>Software</span>
-                <span>Technology</span>
-              </div>
-            </div>
-            <div className="floating-tag tag-top">✦ AI Enthusiast</div>
-            <div className="floating-tag tag-bottom">⌘ CSE Student</div>
-          </div>
-
-          <a href="#about" className="scroll-indicator">
-            SCROLL TO EXPLORE <span>↓</span>
-          </a>
         </section>
+
+        <div className="marquee" aria-hidden="true">
+          <div>
+            {[0, 1].map((k) => (
+              <span key={k}>Java ✦ C ✦ React ✦ JavaScript ✦ JavaFX ✦ PostgreSQL ✦ OpenGL ✦ Git ✦ NLP ✦</span>
+            ))}
+          </div>
+        </div>
 
         {/* ABOUT */}
         <section className="section about-section" id="about">
           <div className="section-heading">
-            <span className="section-label">01 / ABOUT ME</span>
-            <h2>Getting to know <span className="gradient-text">me.</span></h2>
+            <h2>Getting to know <span>me.</span></h2>
           </div>
 
           <div className="about-grid">
@@ -302,6 +220,13 @@ function App() {
             </div>
 
             <div className="education-card">
+              <div className="education-item">
+                <div>
+                  <h3>Intern, AI Automation & Web Development</h3>
+                  <p>Betafore</p>
+                  <span>1 December 2026 to 28 February 2027</span>
+                </div>
+              </div>
               <span className="card-kicker">EDUCATION</span>
               <div className="education-item">
                 <span className="education-icon">🎓</span>
@@ -333,47 +258,12 @@ function App() {
           </div>
         </section>
 
-        {/* SKILLS */}
-        <section className="section" id="skills">
-          <div className="section-heading">
-            <span className="section-label">02 / TECHNICAL SKILLS</span>
-            <h2>My technical <span className="gradient-text">background.</span></h2>
-            <p className="section-description">
-              Technologies and tools I have studied or explored through
-              academic work and personal learning.
-            </p>
-          </div>
-
-          <div className="skills-grid">
-            {skillGroups.map((group) => (
-              <div className="skill-card" key={group.title}>
-                <div className="skill-card-top">
-                  <span className="skill-icon">{group.icon}</span>
-                  <span className="skill-number">SKILL SET</span>
-                </div>
-                <h3>{group.title}</h3>
-                <p className="skill-subtitle">{group.subtitle}</p>
-                <div className="skill-tags">
-                  {group.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="skills-note">
-            <span>ⓘ</span>
-            These represent my academic knowledge and basic exposure.
-            I am continuously working to improve my practical skills.
-          </div>
-        </section>
+        <Skills />
 
         {/* PROJECTS */}
         <section className="section projects-section" id="projects">
           <div className="section-heading">
-            <span className="section-label">03 / SELECTED PROJECTS</span>
-            <h2>Things I've <span className="gradient-text">worked on.</span></h2>
+            <h2>Things I've <span>worked on.</span></h2>
             <p className="section-description">
               A collection of academic projects and personal development work.
             </p>
@@ -385,12 +275,9 @@ function App() {
                 className={`project-card ${project.featured ? "featured-project" : ""}`}
                 key={project.number}
               >
-                <div className="project-top">
-                  <span className="project-number">{project.number}</span>
-                  <span className="project-icon">{project.icon}</span>
-                </div>
 
                 <span className="project-category">{project.category}</span>
+                {project.image && <img className="project-image" src={project.image} alt={project.name} />}
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
 
@@ -405,7 +292,7 @@ function App() {
                 </div>
                 {project.name === "MovieSuji" && (
                   <a className="project-link" href="https://movie-suji.vercel.app/" target="_blank" rel="noreferrer">
-                    Visit Live Project ↗
+                    Visit Live Project
                   </a>
                 )}
               </article>
@@ -414,7 +301,6 @@ function App() {
 
           <div className="github-banner">
             <div>
-              <span className="section-label">MORE ON GITHUB</span>
               <h3>Explore my code and projects.</h3>
             </div>
             <a
@@ -423,7 +309,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              Visit GitHub ↗
+              Visit GitHub
             </a>
           </div>
         </section>
@@ -431,8 +317,7 @@ function App() {
         {/* RESEARCH */}
         <section className="section research-section" id="research">
           <div className="section-heading">
-            <span className="section-label">04 / RESEARCH INTEREST</span>
-            <h2>Exploring <span className="gradient-text">language & AI.</span></h2>
+            <h2>Exploring <span>language & AI.</span></h2>
             <p className="section-description">
               I have been exploring Natural Language Processing (NLP) and AI-driven language technologies as part of my academic learning and research interests.
             </p>
@@ -450,8 +335,7 @@ function App() {
         {/* INTERESTS */}
         <section className="section" id="interests">
           <div className="section-heading">
-            <span className="section-label">05 / AREAS OF INTEREST</span>
-            <h2>What I'm <span className="gradient-text">exploring.</span></h2>
+            <h2>Currently learning</h2>
             <p className="section-description">
               Areas I am interested in learning and developing professionally.
             </p>
@@ -463,9 +347,6 @@ function App() {
                 <span className="interest-icon">{item.icon}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <span className="learning-label">
-                  <span /> CURRENT LEARNING INTEREST
-                </span>
               </div>
             ))}
           </div>
@@ -474,20 +355,19 @@ function App() {
         {/* CONTACT */}
         <section className="section contact-section" id="contact">
           <div className="contact-card">
-            <span className="section-label">06 / GET IN TOUCH</span>
             <h2>
               Let's build something
               <br />
-              <span className="gradient-text">meaningful.</span>
+              <span>meaningful.</span>
             </h2>
             <p>
-              I am open to internship opportunities, collaboration and
+              I am currently interning at Betafore, and open to collaboration and
               learning experiences. Feel free to reach out.
             </p>
 
             <div className="contact-actions">
               <a className="button button-primary" href={`mailto:${email}`}>
-                Send Me an Email ↗
+                Send Me an Email
               </a>
               <button className="button button-secondary" onClick={copyEmail}>
                 {copied ? "Email Copied ✓" : "Copy Email ⧉"}
@@ -501,16 +381,7 @@ function App() {
             </div>
 
             <div className="contact-socials">
-              <a href="https://github.com/sakibantor" target="_blank" rel="noreferrer">
-                GitHub ↗
-              </a>
-              <a
-                href="https://www.linkedin.com/in/md-sakib-antor9"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn ↗
-              </a>
+              {socials.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noreferrer"><s.Icon aria-hidden="true" />{s.name}</a>)}
             </div>
           </div>
         </section>
@@ -522,7 +393,7 @@ function App() {
           <span className="logo-mark">S</span>
           <span>Sakib<span className="purple">.</span></span>
         </a>
-        <p>Designed & developed with curiosity and AI assistance.</p>
+        
         <span>© {new Date().getFullYear()} Md. Sakib Molla Antor</span>
       </footer>
     </div>
