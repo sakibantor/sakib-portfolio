@@ -992,3 +992,9 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+/* solid header so text doesn't show through */
+.topbar {
+  background: var(--solid);
+  border-bottom: 1px solid var(--line);
+}
